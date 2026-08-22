@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dayflow{% endblock %} · HR made human</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">⌁</span><span>dayflow</span></a>
+    <div class="workspace"><span class="mini-avatar">D</span><div><strong>Dayflow Studio</strong><small>People workspace</small></div><span>⌄</span></div>
+    <nav>
+      <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
+      {% if current_user.role == 'admin' %}<a class="nav-link {% if request.endpoint == 'employees' %}active{% endif %}" href="{{ url_for('employees') }}"><span>♧</span> People</a>{% endif %}
+      <a class="nav-link {% if request.endpoint == 'attendance' %}active{% endif %}" href="{{ url_for('attendance') }}"><span>◷</span> Attendance</a>
+      <a class="nav-link {% if request.endpoint in ['leave', 'review_leave'] %}active{% endif %}" href="{{ url_for('leave') }}"><span>◫</span> Time off</a>
+      <a class="nav-link {% if request.endpoint == 'payroll' %}active{% endif %}" href="{{ url_for('payroll') }}"><span>◈</span> Payroll</a>
+    </nav>
+    <div class="sidebar-bottom"><a class="nav-link" href="#"><span>?</span> Help center</a><a class="profile-row" href="{{ url_for('logout') }}"><span class="avatar" style="background:{{ current_user.avatar_color }}">{{ current_user.initials }}</span><span><strong>{{ current_user.name }}</strong><small>Sign out</small></span></a></div>
+  </aside>
+  <main class="main"><header class="topbar"><div><p class="eyebrow">{{ 'HR COMMAND CENTER' if current_user.role == 'admin' else 'MY WORKDAY' }}</p><h1>{% block heading %}{% endblock %}</h1></div><div class="top-actions"><span class="today">{{ today.strftime('%A, %d %b') }}</span><span class="bell">♢</span></div></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
