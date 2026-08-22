@@ -82,13 +82,7 @@ Select **Create your workspace** on the sign-in page, then register with any val
 
 For a production deployment, replace self-registration with company SSO or invite-only registration and add email verification. The current flow is intentionally frictionless for the hackathon demo.
 
-## Suggested 90-second demo story
 
-1. Sign in as **Aarav**, the HR lead, and show the live people pulse and smart workforce insight.
-2. Open **Time off**, approve Maya’s request, then show that the dashboard is updated.
-3. Open **People** and add a new teammate to show a true HR workflow—not static screens.
-4. Sign in as **Maya**, check in, then request leave or view the payroll slip.
-5. Close with: “Dayflow doesn’t just digitize HR tasks. It gives teams a calm, transparent rhythm for work.”
 
 ## Hackathon scope note
 
